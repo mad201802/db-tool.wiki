@@ -1,1 +1,0 @@
-# How `db-tool` works
