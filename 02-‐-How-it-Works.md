@@ -1,2 +1,5 @@
 # How `db-tool` Works
-## Architecture
+## General Architecture
+## CLI
+## JDBC
+## Printing
