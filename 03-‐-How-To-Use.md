@@ -1,1 +1,13 @@
 # How To Use `db-tool`
+
+## Requirements
+
+- A compatible database
+- Java version >= 17
+- A terminal where you can run the CLI
+
+## Installation
+
+1. Download the latest release from [here](https://github.com/mad201802/db-tool/releases/latest) OR use `git clone` to clone this repository to your machine and build it yourself.
+2. Run `java -jar <your-release-version>.jar --help` to begin
+3. Choose from the available commands to manage your database :)
