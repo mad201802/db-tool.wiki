@@ -5,9 +5,9 @@
 | command | description                                |
 |---------|--------------------------------------------|
 | `create-profile` | Create a new profile for `db-tool`         |
+| `list-profiles`  | List all locally available profiles        |
 | `grep`           | Grep-like tool to search through databases |
 | `list-tables`    | List all tables from a database            |
-| `list-profiles`  | List all locally available profiles        |
 
 ## `create-profile` - Create a new connection profile
 
