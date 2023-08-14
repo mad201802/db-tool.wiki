@@ -7,4 +7,4 @@ Here you will find the user manual and answers to your questions.
 ## What is `db-tool`?
 
 - Programming language: Java ☕ 
-- Short description: A Java command line tool that allows users to manage their databases.
+- Short description: A Java command line tool that allows users to manage and search different types of databases.
