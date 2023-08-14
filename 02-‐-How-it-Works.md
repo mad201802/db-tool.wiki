@@ -9,7 +9,7 @@
 |drivers|Provides a `DriverWrapper` to wrap different database drivers for Java and a `JDBCDriverLoader`.|
 |exceptions|Path of the widely used `DbToolException`.|
 |files|All the profile and file system handling happens in the `ProfileHandler`. The `Profile` schema defines the requirements for a profile file. Profile saves are stored as `.json` files.|
-|utils||
+|utils|All util classes that are used in the rest of the code. `ASCIIArt` contains the `db-tool` ASCII logo, `TablePrinter` uses the `freva.asciitable` package to generate beautiful and clean customizable CLI tables, `SearchUtils` provids a `List<String>` search method with regex support. The `FileSystem` methods are used in the profile creation unit tests.|
 
 ## CLI
 ## JDBC
