@@ -54,3 +54,50 @@ A distinction is made between the pattern (like) search and the regex search.
 The pattern search is used to search for a specific value. The regex search is used to search for a pattern.
 They both can be combined and used together. When used together the search will be executed like an AND operation.
 
+#### Pattern search
+
+To search for a specific value, use the following command:
+
+```
+db-tool grep -p [PROFILE_NAME] -tp [TABLE_PATTERN] -cp [COLUMN_PATTERN] -vp [VALUE_PATTERN]
+```
+
+The `-tp` option is used to specify the table pattern. Therefore, only the tables which match the pattern will be
+searched.
+The `-cp` option is used to specify the column pattern. Therefore, only the columns which match the pattern will be
+searched.
+The `-vp` option is used to specify the value pattern. Therefore, only the values which match the pattern will be
+searched.
+We are also offering the possibility to use multiple patterns of the same type. This effects the search like a AND
+operation.
+
+Here is a example, that will search in the `users` or `admin` table in the `name` column for the value that starts
+with `f`:
+
+```
+db-tool grep -p [PROFILE_NAME] -tp "users" -tp "admin" -cp "name" -vp "f*"
+```
+
+#### Regex search
+
+We're also offering a regex search in addition to the pattern search. To use the regex search, use the following
+command:
+
+```
+db-tool grep -p [PROFILE_NAME] -tr [TABLE_REGEX] -cr [COLUMN_REGEX] -vr [VALUE_REGEX]
+```
+
+The `-tr` option is used to specify the table regex. Therefore, only the tables which match the regex will be searched.
+The `-cr` option is used to specify the column regex. Therefore, only the columns which match the regex will be
+searched.
+The `-vr` option is used to specify the value regex. Therefore, only the values which match the regex will be searched.
+We are also offering the possibility to use multiple regex of the same type. This effects the search like a AND
+operation.
+Regex Searches may be very inefficient, because they are executed on the client side.
+
+Here is a example, that will search in the `users` or `admin` table in the `name` column for the value that starts
+with `f`:
+
+```
+db-tool grep -p [PROFILE_NAME] -tr "users|admin" -cr "name" -vr "^f.*"
+```
