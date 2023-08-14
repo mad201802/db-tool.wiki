@@ -2,9 +2,9 @@
 
 ## Requirements
 
-- A compatible database
 - Java version >= 17
 - A terminal where you can run the CLI
+- A compatible database (you cannot use `grep` and `list-tables` without one)
 
 ## Installation
 
