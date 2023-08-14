@@ -110,3 +110,80 @@ characters from `a` to `l`, you can use the following command:
 ```
 db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vr "^[a-l]*$"
 ```
+
+#### Range search
+
+It is also possible to search for a range of values. They need to be numeric. To do this, use the following command:
+
+```
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "age" -r "18:25"
+```
+
+The `-r` option is used to specify the value range. Therefore, only the values which are in the range will be searched for.
+The range is specified by a colon. The first value is the lower bound and the second value is the upper bound.
+
+It is also possible to use operations like `>`, `<`, `>=` and `<=` in the range search. To do this, use the following command:
+
+```
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "age" -r ">18"
+```
+
+Syntax: `-r "<RANGE_OPERATOR><NUMBER>"`.
+If the column is not numeric, the tool will print an error message and exit.
+
+#### Limit the search result
+
+##### Limit the number of columns
+
+It is possible to limit the columns in the search result. To do this, use the following command:
+
+```
+db-tool grep -p [PROFILE_NAME] [...] -lc [COLUMN_INDEXES]
+```
+
+The `-lc` option is used to specify the column indexes. Therefore, only the columns with the specified indexes will be
+shown in the search result.
+The column indexes are separated by a comma. The indexes start with 1.
+
+Here is a example, that will search in the `users` table in the `name` column for the value that starts with `f` and
+only show the `id` (Index 1), `name` (Index 2) columns and the column between index 5 and index 7 :
+
+```
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vp "f*" -lc "1,2,5-7"
+```
+
+##### Limit the text length
+
+It is possible to limit the text length in the search result. To do this, use the following command:
+
+```
+db-tool grep -p [PROFILE_NAME] [...] -lt [TEXT_LENGTH]
+```
+
+The `-lt` option is used to specify the text length. If the text is longer than the specified length, the text will be
+cut off and an ellipsis will be added.
+
+Here is a example, that will search in the `users` table in the `name` column for the value that starts with `f` and
+only show the first 10 characters of the value:
+
+```
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vp "f*" -lt 10
+```
+
+##### Limit the number of rows
+
+It is possible to limit the number of rows in the search result. To do this, use the following command:
+
+```
+db-tool grep -p [PROFILE_NAME] [...] -lr [ROW_COUNT]
+```
+
+The `-lr` option is used to specify the row count. Therefore, only the specified number of rows will be shown in the
+search result.
+
+Here is a example, that will search in the `users` table in the `name` column for the value that starts with `f` and
+only show the first 10 rows:
+
+```
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vp "f*" -lr 10
+```
