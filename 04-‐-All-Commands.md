@@ -9,7 +9,10 @@
 | `grep`           | Grep-like tool to search through databases |
 | `list-tables`    | List all tables from a database            |
 
-## `create-profile` - Create a new connection profile
+
+## Commands
+
+### `create-profile` - Create a new connection profile
 
 To create a new connection profile, use the following command:
 
@@ -35,3 +38,20 @@ Also, a wrong driver path should be handled correctly. If the config file is inv
 
 If the computer is not connected to the internet and the user tries to connect to an external database, the tool should print an error message and exit.
 In general, the tool should not crash, but print an valuable error message and exit.
+
+## `list-profiles` - List all connection profiles
+
+To list all connection profiles, use the following command:
+
+```
+db-tool list-profiles
+```
+
+### `grep` - Search through a database
+
+To search trough a database, this tool is offering multiple options. The user can search for a specific table, column or
+value.
+A distinction is made between 2 things: the pattern (like) search and the regex search.
+The pattern search is used to search for a specific value. The regex search is used to search for a pattern.
+They both can be combined and used together. When used together the search will be executed like a AND operation.
+
