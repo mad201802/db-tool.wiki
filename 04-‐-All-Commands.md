@@ -12,6 +12,14 @@
 | `-h` / `--help`  | Show the help overview (Can be used together with other commands e.g. `create-profile --help`                  |
 | `-V` / `--version`| Print version information |
 
+### Core Syntax
+
+```
+db-tool <COMMAND> <OPTIONS> [VALUES]
+```
+
+**Append `-h` / `--help` to a command to print out available options!**
+
 
 ## Commands
 
