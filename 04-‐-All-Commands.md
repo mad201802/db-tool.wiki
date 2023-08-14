@@ -8,6 +8,9 @@
 | `list-profiles`  | List all locally available profiles        |
 | `grep`           | Grep-like tool to search through databases |
 | `list-tables`    | List all tables from a database            |
+|                  |                                            |
+| `-h` / `--help`  | Show the help overview (Can be used together with other commands e.g. `create-profile --help`                  |
+| `-V` / `--version`| Print version information |
 
 
 ## Commands
