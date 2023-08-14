@@ -12,5 +12,12 @@
 |utils|All util classes that are used in the rest of the code. `ASCIIArt` contains the `db-tool` ASCII logo, `TablePrinter` uses the `freva.asciitable` package to generate beautiful and clean customizable CLI tables, `SearchUtils` provids a `List<String>` search method with regex support. The `FileSystem` methods are used in the profile creation unit tests.|
 
 ## CLI
+
+For the command line interface, db-tool uses the framework [picocli](https://picocli.info/).
+It supports subcommands, colors, auto-completion and much more.
+
 ## JDBC
+
+Database connections are established using [JDBC](https://www.oracle.com/de/database/technologies/appdev/jdbc.html).
+
 ## Printing
