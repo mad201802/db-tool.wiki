@@ -113,7 +113,7 @@ db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vr "^[a-l]*$"
 
 #### Range search
 
-It is also possible to search for a range of values. They need to be numeric. To do this, use the following command:
+It is also possible to search for a range of values. They need to be numeric. The following command gives an example:
 
 ```
 db-tool grep -p [PROFILE_NAME] -tp "users" -cp "age" -r "18:25"
@@ -122,7 +122,7 @@ db-tool grep -p [PROFILE_NAME] -tp "users" -cp "age" -r "18:25"
 The `-r` option is used to specify the value range. Therefore, only the values which are in the range will be searched for.
 The range is specified by a colon. The first value is the lower bound and the second value is the upper bound.
 
-It is also possible to use operations like `>`, `<`, `>=` and `<=` in the range search. To do this, use the following command:
+It is also possible to use operations like `>`, `<`, `>=` and `<=` in the range search. The following command gives an example:
 
 ```
 db-tool grep -p [PROFILE_NAME] -tp "users" -cp "age" -r ">18"
@@ -154,7 +154,7 @@ db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vp "f*" -lc "1,2,5-7"
 
 ##### Limit the text length
 
-It is possible to limit the text length in the search result. To do this, use the following command:
+It is possible to limit the text length in the search result. The following command gives an example:
 
 ```
 db-tool grep -p [PROFILE_NAME] [...] -lt [TEXT_LENGTH]
