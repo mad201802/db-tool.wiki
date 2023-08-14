@@ -101,3 +101,12 @@ with `f`:
 ```
 db-tool grep -p [PROFILE_NAME] -tr "users|admin" -cr "name" -vr "^f.*"
 ```
+
+#### Combining pattern and regex search
+
+If you want to, for example, search the table `users` in the column `name` for values that only contain
+characters from `a` to `l`, you can use the following command:
+
+```
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vr "^[a-l]*$"
+```
