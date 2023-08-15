@@ -82,11 +82,10 @@ searched for.
 You also have the option to use multiple patterns of the same type. This effects the search like an `AND`
 operation.
 
-Here is a example that will search in the table `users` or `admin` in the column `name` for values that start
-with `f`:
+Here is a example that will search trough the table `users` and `admin` and print all columns:
 
 ```
-db-tool grep -p [PROFILE_NAME] -tp "users" -tp "admin" -cp "name" -vp "f*"
+db-tool grep -p [PROFILE_NAME] -tp "users" -tp "admin"
 ```
 
 #### Regex search
@@ -95,73 +94,37 @@ db-tool grep -p [PROFILE_NAME] -tp "users" -tp "admin" -cp "name" -vp "f*"
 command:
 
 ```
-db-tool grep -p [PROFILE_NAME] -tr [TABLE_REGEX] -cr [COLUMN_REGEX] -vr [VALUE_REGEX]
+db-tool grep -p [PROFILE_NAME] -tr [TABLE_REGEX] -cr [COLUMN_REGEX]
 ```
 
-The `-tr` option is used to specify the table regex. Therefore, only the tables matching the regex will be searched for.
-The `-cr` option is used to specify the column regex. Therefore, only the columns matching the regex will be
-searched for.
-The `-vr` option is used to specify the value regex. Therefore, only values matching the regex will be searched for.
-You also have the option to use multiple regex of the same type. This effects the search like an `AND`
-operation.
-Regex Searches may be very inefficient, because they are executed on the client side.
+The `-tr` option is used to specify the table regex. Therefore, only the tables matching the regex will be searched.
+The `-cr` option is used to specify the column regex. Therefore, only the columns matching the regex will be searched.
 
-Here is a example, that will search in the `users` or `admin` table in the `name` column for the value that starts
-with `f`:
+Here is a example, that will search in the `users` or `admin` table and also searches through the colums to only match letters:
 
 ```
-db-tool grep -p [PROFILE_NAME] -tr "users|admin" -cr "name" -vr "^f.*"
+db-tool grep -p [PROFILE_NAME] -tr "(users)|(admins)" -cr "[a-zA-Z]+"
 ```
 
-#### Combining pattern and regex search
+#### Value compares
 
-If you want to, for example, search the table `users` in the column `name` for values that only contain
-characters from `a` to `l`, you can use the following command:
-
-```
-db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vr "^[a-l]*$"
-```
-
-#### Range search
-
-It is also possible to search for a range of values. They need to be numeric. The following command gives an example:
+With value compare, you are able to search through specific numeric columns or all of them in a table. It will simply limit the result based on your `compare` operation. For example, if you would like to only select users where the id is greater than 10, you can use:
 
 ```
-db-tool grep -p [PROFILE_NAME] -tp "users" -cp "age" -r "18:25"
+db-tool grep -p [PROFILE_NAME] -tr "(users)|(admins)" -vp "id > 10"
 ```
 
-The `-r` option is used to specify the value range. Therefore, only the values which are in the range will be searched for.
-The range is specified by a colon. The first value is the lower bound and the second value is the upper bound.
-
-It is also possible to use operations like `>`, `<`, `>=` and `<=` in the range search. The following command gives an example:
+It is also possible to not specify a column. Therefore the tool will search through every column values:
 
 ```
-db-tool grep -p [PROFILE_NAME] -tp "users" -cp "age" -r ">18"
+db-tool grep -p [PROFILE_NAME] -tr "(users)|(admins)" -vp "> 10"
 ```
 
-Syntax: `-r "<RANGE_OPERATOR><NUMBER>"`.
-If the column is not numeric, the tool will print an error message and exit.
+#### Combining pattern, regex and value compare search
+
+Is is possible to combine as many pattern, regex and value compare console parameters as you like.
 
 #### Limit the search result
-
-##### Limit the number of columns
-
-It is possible to limit the columns in the search result. To do this, use the following command:
-
-```
-db-tool grep -p [PROFILE_NAME] [...] -lc [COLUMN_INDEXES]
-```
-
-The `-lc` option is used to specify the column indexes. Therefore, only the columns with the specified indexes will be
-shown in the search result.
-The column indexes are separated by a comma. The indexes start with 1.
-
-Here is a example, that will search in the `users` table in the `name` column for the value that starts with `f` and
-only show the `id` (Index 1), `name` (Index 2) columns and the column between index 5 and index 7 :
-
-```
-db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vp "f*" -lc "1,2,5-7"
-```
 
 ##### Limit the text length
 
@@ -174,11 +137,11 @@ db-tool grep -p [PROFILE_NAME] [...] -lt [TEXT_LENGTH]
 The `-lt` option is used to specify the text length. If the text is longer than the specified length, the text will be
 cut off and an ellipsis will be added.
 
-Here is a example, that will search in the `users` table in the `name` column for the value that starts with `f` and
+Here is a example, that will search in the `users` table in the `name` column and
 only show the first 10 characters of the value:
 
 ```
-db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vp "f*" -lt 10
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -lt 10
 ```
 
 ##### Limit the number of rows
@@ -192,9 +155,8 @@ db-tool grep -p [PROFILE_NAME] [...] -lr [ROW_COUNT]
 The `-lr` option is used to specify the row count. Therefore, only the specified number of rows will be shown in the
 search result.
 
-Here is a example, that will search in the `users` table in the `name` column for the value that starts with `f` and
-only show the first 10 rows:
+Here is a example, that will search in the `users` table in the `name` column and only show the first 10 rows:
 
 ```
-db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -vp "f*" -lr 10
+db-tool grep -p [PROFILE_NAME] -tp "users" -cp "name" -lr 10
 ```
