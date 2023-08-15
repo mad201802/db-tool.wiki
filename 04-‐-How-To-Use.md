@@ -58,6 +58,14 @@ To list all connection profiles, use the following command:
 db-tool list-profiles
 ```
 
+### `list-tables` - List all tables in a database
+
+To get a quick overview of a database, you can use the `list-tables` subcommand of the tool to print out every table in the database:
+
+```
+db-tool list-tables
+```
+
 ### `grep` - Search through a database
 
 To search through a database, this tool is offering multiple options. The user can search for a specific table, column or value.
