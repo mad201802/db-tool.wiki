@@ -19,5 +19,3 @@ It supports subcommands, colors, auto-completion and much more.
 ## JDBC
 
 Database connections are established using [JDBC](https://www.oracle.com/de/database/technologies/appdev/jdbc.html).
-
-## Printing
